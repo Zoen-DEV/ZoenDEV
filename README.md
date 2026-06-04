@@ -128,6 +128,6 @@ sin backend, sin adapter SSR. Migrar a un dominio propio es solo cambiar `site` 
 
 Hecho con Astro, criterio y mucho café.
 
-[Email](mailto:enzoholgadodev@gmail.com) · [LinkedIn](https://www.linkedin.com/in/enzo-gabriel-holgado) · [GitHub](https://github.com/Zoen-DEV) · [WhatsApp](https://wa.me/573223804216)
+[Email](mailto:holasumaqstudios@gmail.com) · [LinkedIn](https://www.linkedin.com/in/enzo-gabriel-holgado) · [GitHub](https://github.com/Zoen-DEV) · [WhatsApp](https://wa.me/573223804216)
 
 </div>
