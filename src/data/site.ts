@@ -12,8 +12,8 @@ export const site = {
 export const contact = {
   email: 'enzoholgadodev@gmail.com',
   whatsapp: 'https://wa.me/573223804216',
-  linkedin: 'https://www.linkedin.com/in/enzo-holgado/',
-  github: 'https://github.com/enzoholgado',
+  linkedin: 'https://www.linkedin.com/in/enzo-gabriel-holgado',
+  github: 'https://github.com/Zoen-DEV',
   // CV en Drive (no PDF local). Abre en pestaña nueva.
   cv: 'https://drive.google.com/file/d/1p-cWGYZGSQ8bYNy391D9JP4J5nAJADCG/view',
 } as const;
