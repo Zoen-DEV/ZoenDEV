@@ -1,0 +1,158 @@
+---
+/*
+ * Hero — primera impresión. Tipografía grande, mucho espacio negativo.
+ * El "wow" 3D (Three.js) se montará como isla React en <div class="hero__canvas">.
+ * Por ahora, un fondo CSS con glow violeta sostiene la dirección de arte sin JS.
+ * La línea de voz definitiva (t.hero.headline) la validará Enzo.
+ */
+import { resolveLocale, useTranslations } from '@i18n/utils';
+import HeroCanvas from '@components/hero3d/HeroCanvas.tsx';
+
+const locale = resolveLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <!-- Capa de fondo: glow + grid sutil. Reemplazable por el canvas 3D. -->
+  <div class="hero__bg" aria-hidden="true">
+    <div class="hero__glow"></div>
+    <div class="hero__grid"></div>
+    <!-- Pieza señature 3D. Es el punto focal del hero, así que hidratamos en
+         client:idle (apenas el navegador está libre tras la carga), no al ser
+         visible: el hero ya está en viewport de entrada. Sin WebGL, el glow +
+         grid de arriba quedan como fallback elegante. -->
+    <div class="hero__canvas" id="hero-canvas">
+      <HeroCanvas client:idle />
+    </div>
+  </div>
+
+  <div class="hero__content container">
+    <p class="hero__role eyebrow">{t.hero.role}</p>
+    <h1 class="hero__title" id="hero-title">{t.hero.headline}</h1>
+    <p class="hero__sub">{t.hero.subline}</p>
+    <div class="hero__cta">
+      <a class="btn btn--primary" href="#projects">{t.hero.ctaProjects}</a>
+      <a class="btn" href="#contact">{t.hero.ctaContact}</a>
+    </div>
+  </div>
+
+  <div class="hero__scroll" aria-hidden="true">
+    <span>{t.hero.scrollHint}</span>
+    <span class="hero__scroll-line"></span>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    display: grid;
+    align-items: center;
+    overflow: hidden;
+    isolation: isolate;
+    /* Aire arriba (descuenta el header sticky) y abajo (scroll hint) cuando el
+       contenido es alto: evita que el centrado lo recorte en viewports bajos. */
+    padding-block: calc(var(--header-h) + var(--space-6)) var(--space-24);
+  }
+  .hero__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+  .hero__glow {
+    position: absolute;
+    top: 18%;
+    left: 50%;
+    width: min(70rem, 120vw);
+    aspect-ratio: 1;
+    translate: -50% -20%;
+    background: radial-gradient(
+      circle at center,
+      var(--accent-glow) 0%,
+      transparent 62%
+    );
+    opacity: 0.5;
+    filter: blur(20px);
+  }
+  .hero__grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, var(--border) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+    background-size: 4rem 4rem;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 35%, #000 30%, transparent 75%);
+    opacity: 0.5;
+  }
+  .hero__canvas {
+    position: absolute;
+    inset: 0;
+  }
+
+  .hero__content {
+    max-width: 56rem;
+    /* Sube el bloque centrado para dejar aire abajo al canvas 3D + scroll hint.
+       En svh (no %), el desplazamiento sigue la altura del viewport, no el ancho:
+       se mantiene estable de móvil a ultrawide. */
+    margin-bottom: 16svh;
+  }
+  .hero__role {
+    margin-bottom: var(--space-6);
+  }
+  .hero__title {
+    font-size: var(--fs-hero);
+    line-height: var(--lh-tight);
+    letter-spacing: var(--tracking-tight);
+    font-weight: var(--fw-semibold);
+    margin-bottom: var(--space-6);
+    /* Ancho propio < bloque: el titular cae en 2-3 líneas deliberadas y comparte
+       eje izquierdo con el sub, en vez de estirarse hasta el borde del content. */
+    max-width: 18ch;
+    /* Reparte las líneas parejo (evita última línea huérfana corta). */
+    text-wrap: balance;
+  }
+  .hero__sub {
+    font-size: var(--fs-lg);
+    color: var(--text-muted);
+    max-width: 44ch;
+    margin-bottom: var(--space-8);
+  }
+  .hero__cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+  }
+
+  .hero__scroll {
+    position: absolute;
+    /* Anclado abajo, pero elevado ~5svh para que la animación de pulso quede
+       completa por encima del borde inferior en cualquier alto de viewport. */
+    bottom: calc(var(--space-8) + 5svh);
+    left: 50%;
+    translate: -50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--text-faint);
+  }
+  .hero__scroll-line {
+    width: 1px;
+    height: 2.5rem;
+    background: linear-gradient(to bottom, var(--text-faint), transparent);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__scroll-line {
+      animation: scroll-pulse 2.4s var(--ease-in-out) infinite;
+      transform-origin: top;
+    }
+    @keyframes scroll-pulse {
+      0%, 100% { transform: scaleY(0.4); opacity: 0.4; }
+      50% { transform: scaleY(1); opacity: 1; }
+    }
+  }
+</style>

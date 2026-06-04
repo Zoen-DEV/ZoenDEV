@@ -1,0 +1,134 @@
+---
+/*
+ * Tarjeta de proyecto. Dos variantes:
+ *  - "feature" (caso de estudio): más grande, con enlace a página propia.
+ *  - "compact" (tarjeta resumen): enlaza a la demo en vivo.
+ */
+import type { Project } from '@data/projects';
+import { tagline } from '@data/projects';
+import { resolveLocale, useTranslations, localizedPath } from '@i18n/utils';
+
+interface Props {
+  project: Project;
+  variant?: 'feature' | 'compact';
+}
+const { project, variant = 'compact' } = Astro.props;
+const locale = resolveLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+
+const isFeature = variant === 'feature';
+// El caso de estudio enlaza a su página interna; la tarjeta, a la demo en vivo.
+const href = isFeature ? localizedPath(`/proyectos/${project.slug}`, locale) : project.url;
+const external = !isFeature;
+const ctaLabel = isFeature ? t.projects.viewCase : t.projects.visitLive;
+---
+
+<article class:list={['card', `card--${variant}`, 'reveal']}>
+  <a
+    class="card__link"
+    href={href}
+    {...external ? { target: '_blank', rel: 'noopener noreferrer' } : {}}
+  >
+    <div class="card__top">
+      <h3 class="card__name">{project.name}</h3>
+      {project.hasPublicDemo && <span class="card__badge">{t.projects.publicDemo}</span>}
+    </div>
+    <p class="card__tagline">{tagline(project, locale)}</p>
+    <ul class="card__stack" aria-label="Stack">
+      {project.stack.map((tech) => <li class="card__chip">{tech}</li>)}
+    </ul>
+    <span class="card__cta">
+      {ctaLabel}
+      <svg class="card__arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </span>
+  </a>
+</article>
+
+<style>
+  .card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--bg-elevated);
+    transition:
+      border-color var(--dur) var(--ease-out),
+      transform var(--dur) var(--ease-out),
+      background var(--dur) var(--ease-out);
+  }
+  .card:hover {
+    border-color: var(--border-strong);
+    transform: translateY(-3px);
+    background: var(--bg-elevated-2);
+  }
+  .card__link {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    height: 100%;
+    padding: var(--space-8);
+  }
+  .card--feature .card__link {
+    padding: var(--space-12);
+  }
+  .card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+  .card__name {
+    font-size: var(--fs-lg);
+    font-weight: var(--fw-semibold);
+  }
+  .card--feature .card__name {
+    font-size: var(--fs-xl);
+  }
+  .card__badge {
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 0.25rem 0.6rem;
+    border-radius: var(--radius-full);
+    white-space: nowrap;
+  }
+  .card__tagline {
+    color: var(--text-muted);
+    max-width: 48ch;
+  }
+  .card--feature .card__tagline {
+    font-size: var(--fs-lg);
+  }
+  .card__stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: auto;
+  }
+  .card__chip {
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    color: var(--text-faint);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0.2rem 0.55rem;
+  }
+  .card__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-medium);
+    color: var(--text);
+    margin-top: var(--space-2);
+  }
+  .card__arrow {
+    transition: transform var(--dur) var(--ease-out);
+  }
+  .card:hover .card__arrow {
+    transform: translateX(3px);
+  }
+</style>

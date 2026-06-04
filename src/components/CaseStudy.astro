@@ -1,0 +1,271 @@
+---
+/*
+ * Cuerpo de una página de caso de estudio.
+ * Narrativa problema → decisión técnica → resultado (CLAUDE.md), a ancho de prosa.
+ * Recibe el Project completo; asume project.caseStudy presente (la página filtra).
+ * Comparte tokens y patrones con la home (eyebrow, reveal, btn, chips).
+ */
+import type { Project } from '@data/projects';
+import { nextCaseStudy } from '@data/projects';
+import { resolveLocale, useTranslations, localizedPath } from '@i18n/utils';
+
+interface Props {
+  project: Project;
+}
+const { project } = Astro.props;
+const cs = project.caseStudy!;
+
+const locale = resolveLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+
+const next = nextCaseStudy(project.slug);
+const homeHref = localizedPath('/', locale);
+const nextHref = next ? localizedPath(`/proyectos/${next.slug}`, locale) : null;
+
+// Secciones de narrativa en orden, con su etiqueta i18n.
+const sections = [
+  { key: 'problem', label: t.caseStudy.problem, body: cs.problem[locale] },
+  { key: 'decision', label: t.caseStudy.decision, body: cs.decision[locale] },
+  { key: 'result', label: t.caseStudy.result, body: cs.result[locale] },
+] as const;
+---
+
+<article class="case">
+  <div class="container-narrow">
+    <a class="case__back reveal" href={homeHref}>
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M13 8H3M7 4 3 8l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      {t.caseStudy.back}
+    </a>
+
+    <header class="case__head">
+      <p class="eyebrow reveal">{t.projects.label}</p>
+      <h1 class="case__title reveal">{project.name}</h1>
+      <p class="case__overview reveal">{cs.overview[locale]}</p>
+
+      <dl class="case__meta reveal">
+        {cs.role && (
+          <div class="case__meta-item">
+            <dt>{locale === 'es' ? 'Rol' : 'Role'}</dt>
+            <dd>{cs.role[locale]}</dd>
+          </div>
+        )}
+        {cs.year && (
+          <div class="case__meta-item">
+            <dt>{locale === 'es' ? 'Año' : 'Year'}</dt>
+            <dd>{cs.year}</dd>
+          </div>
+        )}
+        <div class="case__meta-item">
+          <dt>{t.caseStudy.stack}</dt>
+          <dd>
+            <ul class="case__stack" aria-label={t.caseStudy.stack}>
+              {project.stack.map((tech) => <li class="case__chip">{tech}</li>)}
+            </ul>
+          </dd>
+        </div>
+      </dl>
+
+      <a
+        class="btn btn--primary case__visit reveal"
+        href={project.url}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {t.caseStudy.visit}
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M5 11 11 5M6 5h5v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </header>
+
+    <div class="case__body">
+      {sections.map((s) => (
+        <section class="case__section reveal" aria-labelledby={`cs-${s.key}`}>
+          <h2 class="case__section-label" id={`cs-${s.key}`}>{s.label}</h2>
+          <div class="case__prose">
+            {s.body.map((p) => <p>{p}</p>)}
+          </div>
+        </section>
+      ))}
+    </div>
+
+    {next && nextHref && (
+      <a class="case__next reveal" href={nextHref}>
+        <span class="case__next-label">{t.caseStudy.nextProject}</span>
+        <span class="case__next-name">
+          {next.name}
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+      </a>
+    )}
+  </div>
+</article>
+
+<style>
+  .case {
+    padding-block: clamp(var(--space-24), 10vw, var(--space-32));
+  }
+
+  .case__back {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--fs-sm);
+    color: var(--text-muted);
+    margin-bottom: var(--space-12);
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+  .case__back:hover {
+    color: var(--text);
+  }
+  .case__back svg {
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+  .case__back:hover svg {
+    transform: translateX(-2px);
+  }
+
+  /* ----- Cabecera ----- */
+  .case__title {
+    font-size: var(--fs-3xl);
+    line-height: var(--lh-tight);
+    letter-spacing: var(--tracking-tight);
+    margin-top: var(--space-4);
+  }
+  .case__overview {
+    font-size: var(--fs-lg);
+    color: var(--text-muted);
+    margin-top: var(--space-6);
+    max-width: 40ch;
+  }
+
+  .case__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-8);
+    margin-top: var(--space-12);
+    padding-block: var(--space-6);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .case__meta-item dt {
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--text-faint);
+    margin-bottom: var(--space-2);
+  }
+  .case__meta-item dd {
+    font-size: var(--fs-sm);
+    color: var(--text);
+  }
+  .case__stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .case__chip {
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    color: var(--text-faint);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0.2rem 0.55rem;
+  }
+  .case__visit {
+    margin-top: var(--space-12);
+  }
+  .case__visit svg {
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+  .case__visit:hover svg {
+    transform: translate(2px, -2px);
+  }
+
+  /* ----- Cuerpo narrativo ----- */
+  .case__body {
+    margin-top: clamp(var(--space-16), 8vw, var(--space-32));
+    display: grid;
+    gap: var(--space-16);
+  }
+  .case__section {
+    display: grid;
+    gap: var(--space-4);
+  }
+  @media (min-width: 44rem) {
+    .case__section {
+      grid-template-columns: minmax(8rem, 1fr) minmax(0, 3fr);
+      gap: var(--space-8);
+      align-items: start;
+    }
+  }
+  .case__section-label {
+    font-family: var(--font-mono);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-medium);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  @media (min-width: 44rem) {
+    .case__section-label {
+      position: sticky;
+      top: var(--space-24);
+    }
+  }
+  .case__prose {
+    display: grid;
+    gap: var(--space-4);
+  }
+  .case__prose p {
+    font-size: var(--fs-base);
+    line-height: var(--lh-relaxed);
+    color: var(--text-muted);
+    max-width: 64ch;
+  }
+
+  /* ----- Siguiente proyecto ----- */
+  .case__next {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin-top: clamp(var(--space-24), 10vw, var(--space-32));
+    padding: var(--space-8);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--bg-elevated);
+    transition:
+      border-color var(--dur) var(--ease-out),
+      background var(--dur) var(--ease-out);
+  }
+  .case__next:hover {
+    border-color: var(--border-strong);
+    background: var(--bg-elevated-2);
+  }
+  .case__next-label {
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--text-faint);
+  }
+  .case__next-name {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    font-size: var(--fs-xl);
+    font-weight: var(--fw-semibold);
+    color: var(--text);
+  }
+  .case__next-name svg {
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+  .case__next:hover .case__next-name svg {
+    transform: translateX(4px);
+  }
+</style>

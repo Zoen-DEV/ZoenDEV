@@ -1,0 +1,84 @@
+---
+/*
+ * Layout base de todas las páginas.
+ * - head/SEO completo (OG, Twitter, canonical, hreflang es/en)
+ * - precarga de las fuentes críticas (Geist Regular/SemiBold)
+ * - View Transitions nativas de Astro para navegación entre páginas
+ * - estructura a11y: skip-link + landmarks
+ */
+import '@styles/global.css';
+import { ClientRouter } from 'astro:transitions';
+import { resolveLocale, useTranslations, otherLocale, localizedPath } from '@i18n/utils';
+import { site } from '@data/site';
+import Header from '@components/Header.astro';
+import Footer from '@components/Footer.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** ruta lógica sin prefijo de idioma, para construir hreflang (ej. '/', '/proyectos/x') */
+  path?: string;
+}
+
+const locale = resolveLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+
+const { title, description, path = '/' } = Astro.props;
+const pageTitle = title ?? t.meta.title;
+const pageDescription = description ?? t.meta.description;
+
+const canonical = new URL(localizedPath(path, locale), site.url).href;
+const altLocale = otherLocale(locale);
+const altHref = new URL(localizedPath(path, altLocale), site.url).href;
+const ogImage = new URL('/og.png', site.url).href;
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#0a0a0b" />
+
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <link rel="canonical" href={canonical} />
+
+    <!-- hreflang: español primario, inglés alternativo -->
+    <link rel="alternate" hreflang={locale} href={canonical} />
+    <link rel="alternate" hreflang={altLocale} href={altHref} />
+    <link rel="alternate" hreflang="x-default" href={new URL(localizedPath(path, 'es'), site.url).href} />
+
+    <!-- Precarga de fuentes críticas (above-the-fold) -->
+    <link rel="preload" href="/fonts/Geist-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/Geist-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content={locale === 'es' ? 'es_ES' : 'en_US'} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content={t.meta.ogAlt} />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <ClientRouter />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{t.nav.skipToContent}</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

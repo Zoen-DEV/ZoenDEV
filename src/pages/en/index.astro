@@ -1,0 +1,11 @@
+---
+/*
+ * Home — English (locale secundario, bajo /en).
+ * Astro.currentLocale resuelve a 'en' por la ruta; el contenido se traduce solo.
+ */
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Home from '@components/Home.astro';
+---
+<BaseLayout path="/">
+  <Home />
+</BaseLayout>

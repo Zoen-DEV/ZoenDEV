@@ -1,0 +1,26 @@
+---
+/*
+ * Página de caso de estudio — español (raíz, sin prefijo).
+ * Una ruta estática por cada proyecto kind: 'case-study'.
+ * El path lógico ('/proyectos/{slug}') alimenta hreflang/canonical del BaseLayout.
+ */
+import BaseLayout from '@layouts/BaseLayout.astro';
+import CaseStudy from '@components/CaseStudy.astro';
+import { caseStudies, tagline } from '@data/projects';
+
+export function getStaticPaths() {
+  return caseStudies.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const path = `/proyectos/${project.slug}`;
+const title = `${project.name} — Enzo Holgado`;
+const description = tagline(project, 'es');
+---
+
+<BaseLayout path={path} title={title} description={description}>
+  <CaseStudy project={project} />
+</BaseLayout>

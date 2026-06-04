@@ -1,0 +1,81 @@
+---
+/*
+ * Footer minimalista: una línea de voz + enlaces de contacto + back-to-top.
+ */
+import { resolveLocale, useTranslations } from '@i18n/utils';
+import { contact } from '@data/site';
+
+const locale = resolveLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+const year = new Date().getFullYear();
+
+const links = [
+  { href: `mailto:${contact.email}`, label: t.contact.email, ext: false },
+  { href: contact.github, label: t.contact.github, ext: true },
+  { href: contact.linkedin, label: t.contact.linkedin, ext: true },
+  { href: contact.whatsapp, label: t.contact.whatsapp, ext: true },
+];
+---
+
+<footer class="footer">
+  <div class="footer__inner container">
+    <p class="footer__note">{t.footer.rights}</p>
+    <nav class="footer__links" aria-label={t.contact.label}>
+      {links.map((l) => (
+        <a
+          href={l.href}
+          class="footer__link"
+          {...l.ext ? { target: '_blank', rel: 'noopener noreferrer' } : {}}
+        >
+          {l.label}
+        </a>
+      ))}
+    </nav>
+    <p class="footer__meta">© {year} Enzo Holgado</p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    border-top: 1px solid var(--border);
+    padding-block: var(--space-12);
+    margin-top: var(--space-24);
+  }
+  .footer__inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    align-items: flex-start;
+  }
+  .footer__note {
+    color: var(--text-muted);
+    font-size: var(--fs-sm);
+    max-width: 32ch;
+  }
+  .footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4) var(--space-6);
+  }
+  .footer__link {
+    font-size: var(--fs-sm);
+    color: var(--text-muted);
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+  .footer__link:hover {
+    color: var(--accent-hover);
+  }
+  .footer__meta {
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    color: var(--text-faint);
+  }
+
+  @media (min-width: 48rem) {
+    .footer__inner {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+</style>

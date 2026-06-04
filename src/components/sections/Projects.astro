@@ -1,0 +1,56 @@
+---
+/*
+ * Proyectos — dos casos de estudio destacados + grid de tarjetas resumen.
+ */
+import { resolveLocale, useTranslations } from '@i18n/utils';
+import { caseStudies, projectCards } from '@data/projects';
+import SectionHeading from '@components/SectionHeading.astro';
+import ProjectCard from '@components/ProjectCard.astro';
+
+const locale = resolveLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+---
+
+<section id="projects" class="section" aria-labelledby="projects-title">
+  <div class="container">
+    <SectionHeading label={t.projects.label} title={t.projects.title} id="projects-title" />
+
+    <div class="projects__feature">
+      {caseStudies.map((p) => <ProjectCard project={p} variant="feature" />)}
+    </div>
+
+    <h3 class="projects__more reveal">{t.projects.moreTitle}</h3>
+    <div class="projects__grid">
+      {projectCards.map((p) => <ProjectCard project={p} variant="compact" />)}
+    </div>
+  </div>
+</section>
+
+<style>
+  .projects__feature {
+    display: grid;
+    gap: var(--space-6);
+    margin-bottom: var(--space-16);
+  }
+  @media (min-width: 52rem) {
+    .projects__feature {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .projects__more {
+    font-size: var(--fs-lg);
+    color: var(--text-muted);
+    font-weight: var(--fw-medium);
+    margin-bottom: var(--space-6);
+  }
+  .projects__grid {
+    display: grid;
+    gap: var(--space-4);
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 40rem) {
+    .projects__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

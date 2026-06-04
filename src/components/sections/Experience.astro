@@ -1,0 +1,101 @@
+---
+/*
+ * Experiencia — timeline compacto. Empresas reales, remoto, internacional.
+ */
+import { resolveLocale, useTranslations } from '@i18n/utils';
+import { jobs } from '@data/experience';
+import SectionHeading from '@components/SectionHeading.astro';
+
+const locale = resolveLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+---
+
+<section id="experience" class="section" aria-labelledby="experience-title">
+  <div class="container">
+    <SectionHeading label={t.experience.label} title={t.experience.title} id="experience-title" />
+
+    <ol class="timeline">
+      {jobs.map((job) => (
+        <li class="timeline__item reveal">
+          <div class="timeline__marker" aria-hidden="true">
+            <span class:list={['timeline__dot', { 'timeline__dot--current': job.current }]}></span>
+          </div>
+          <div class="timeline__content">
+            <div class="timeline__head">
+              <h3 class="timeline__company">{job.company}</h3>
+              <span class="timeline__period">{job.period[locale]}</span>
+            </div>
+            <p class="timeline__role">{job.role[locale]}</p>
+            <p class="timeline__location">{job.location[locale]}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .timeline {
+    display: flex;
+    flex-direction: column;
+  }
+  .timeline__item {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-6);
+  }
+  .timeline__marker {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .timeline__dot {
+    width: 11px;
+    height: 11px;
+    border-radius: var(--radius-full);
+    background: var(--text-faint);
+    margin-top: 0.4rem;
+    flex-shrink: 0;
+  }
+  .timeline__dot--current {
+    background: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-soft);
+  }
+  /* línea vertical entre items */
+  .timeline__item:not(:last-child) .timeline__marker::after {
+    content: '';
+    flex: 1;
+    width: 1px;
+    background: var(--border);
+    margin-top: var(--space-2);
+  }
+  .timeline__content {
+    padding-bottom: var(--space-12);
+  }
+  .timeline__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-2) var(--space-4);
+    margin-bottom: var(--space-2);
+  }
+  .timeline__company {
+    font-size: var(--fs-lg);
+    font-weight: var(--fw-semibold);
+  }
+  .timeline__period {
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    color: var(--text-faint);
+    letter-spacing: var(--tracking-wide);
+  }
+  .timeline__role {
+    color: var(--text-muted);
+    max-width: 56ch;
+  }
+  .timeline__location {
+    margin-top: var(--space-2);
+    font-size: var(--fs-sm);
+    color: var(--text-faint);
+  }
+</style>

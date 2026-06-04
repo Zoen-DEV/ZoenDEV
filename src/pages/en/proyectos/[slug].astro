@@ -1,0 +1,26 @@
+---
+/*
+ * Página de caso de estudio — inglés (bajo /en).
+ * Misma fuente de datos que la versión ES; Astro.currentLocale resuelve a 'en'
+ * por la ruta y CaseStudy traduce el contenido. El path lógico es sin prefijo.
+ */
+import BaseLayout from '@layouts/BaseLayout.astro';
+import CaseStudy from '@components/CaseStudy.astro';
+import { caseStudies, tagline } from '@data/projects';
+
+export function getStaticPaths() {
+  return caseStudies.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const path = `/proyectos/${project.slug}`;
+const title = `${project.name} — Enzo Holgado`;
+const description = tagline(project, 'en');
+---
+
+<BaseLayout path={path} title={title} description={description}>
+  <CaseStudy project={project} />
+</BaseLayout>

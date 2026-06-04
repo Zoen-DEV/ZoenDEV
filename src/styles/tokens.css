@@ -1,0 +1,104 @@
+/*
+ * Tokens de diseño — Minimalista oscuro premium.
+ * Fuente de verdad para color, tipografía, spacing y motion.
+ * Mood: silencioso, seguro, caro. Sobrio, no gritón.
+ */
+
+:root {
+  /* ----- Color: superficies oscuras ----- */
+  --bg: #0a0a0b; /* fondo base */
+  --bg-elevated: #121214; /* tarjetas, superficies elevadas */
+  --bg-elevated-2: #1a1a1d; /* hover / capas superiores */
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+
+  /* ----- Color: texto ----- */
+  --text: #ededef; /* primario */
+  --text-muted: #a1a1aa; /* secundario */
+  --text-faint: #71717a; /* terciario / metadatos */
+
+  /* ----- Color: acento violeta ----- */
+  --accent: #6e56cf;
+  --accent-hover: #7d68d6;
+  --accent-soft: rgba(110, 86, 207, 0.16); /* fondos sutiles */
+  --accent-glow: rgba(110, 86, 207, 0.4); /* sombras/glows */
+  --accent-contrast: #ffffff; /* texto sobre acento */
+
+  /* ----- Tipografía ----- */
+  --font-sans:
+    'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono:
+    'Geist Mono', ui-monospace, 'SF Mono', 'Cascadia Code', monospace;
+
+  /* Escala fluida (clamp min .. max). Base 16px. */
+  --fs-xs: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+  --fs-sm: clamp(0.875rem, 0.84rem + 0.18vw, 0.9375rem);
+  --fs-base: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --fs-lg: clamp(1.125rem, 1.05rem + 0.4vw, 1.375rem);
+  --fs-xl: clamp(1.5rem, 1.3rem + 1vw, 2rem);
+  --fs-2xl: clamp(2rem, 1.6rem + 2vw, 3rem);
+  --fs-3xl: clamp(2.75rem, 2rem + 3.6vw, 4.5rem);
+  /* Máximo contenido (~76px): headline largo en ES cae en 3-4 líneas y deja
+     sub + CTAs dentro del fold en 1080p. vw suave para crecimiento gradual. */
+  --fs-hero: clamp(2.75rem, 1.8rem + 4.2vw, 4.75rem);
+
+  --lh-tight: 1.05;
+  --lh-snug: 1.2;
+  --lh-normal: 1.5;
+  --lh-relaxed: 1.7;
+
+  --tracking-tight: -0.03em;
+  --tracking-snug: -0.015em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.04em;
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  /* ----- Spacing (escala 4px) ----- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+  --space-40: 10rem;
+
+  /* ----- Layout ----- */
+  --container: 72rem; /* ancho máximo de contenido */
+  --container-narrow: 48rem; /* prosa / casos de estudio */
+  --gutter: clamp(1.25rem, 5vw, 3rem);
+  --header-h: 4.5rem; /* altura del header sticky; el hero lo descuenta */
+
+  /* ----- Radios ----- */
+  --radius-sm: 6px;
+  --radius: 12px;
+  --radius-lg: 20px;
+  --radius-full: 999px;
+
+  /* ----- Sombras ----- */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow:
+    0 4px 16px rgba(0, 0, 0, 0.4), 0 1px 2px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.5);
+
+  /* ----- Motion ----- */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 150ms;
+  --dur: 280ms;
+  --dur-slow: 600ms;
+
+  /* ----- Capas (z-index) ----- */
+  --z-base: 1;
+  --z-header: 50;
+  --z-overlay: 100;
+
+  color-scheme: dark;
+}

@@ -1,0 +1,26 @@
+---
+/*
+ * Cabecera de sección reutilizable: eyebrow (etiqueta mono) + título grande.
+ */
+interface Props {
+  label: string;
+  title: string;
+  id?: string;
+}
+const { label, title, id } = Astro.props;
+---
+<header class="sh reveal">
+  <p class="eyebrow">{label}</p>
+  <h2 class="sh__title" id={id}>{title}</h2>
+</header>
+
+<style>
+  .sh {
+    margin-bottom: var(--space-12);
+  }
+  .sh__title {
+    font-size: var(--fs-2xl);
+    margin-top: var(--space-4);
+    max-width: 24ch;
+  }
+</style>

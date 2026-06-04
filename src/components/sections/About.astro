@@ -1,0 +1,51 @@
+---
+/*
+ * Sobre mí — solo texto, SIN foto (decisión explícita, CLAUDE.md).
+ * La credibilidad recae en la calidad del sitio.
+ */
+import { resolveLocale, useTranslations } from '@i18n/utils';
+import SectionHeading from '@components/SectionHeading.astro';
+
+const locale = resolveLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+---
+
+<section id="about" class="section" aria-labelledby="about-title">
+  <div class="container about__grid">
+    <SectionHeading label={t.about.label} title={t.about.title} id="about-title" />
+    <div class="about__body reveal">
+      {t.about.body.map((para) => <p>{para}</p>)}
+    </div>
+  </div>
+</section>
+
+<style>
+  .about__grid {
+    display: grid;
+    gap: var(--space-8);
+  }
+  .about__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    max-width: 60ch;
+    font-size: var(--fs-lg);
+    color: var(--text-muted);
+  }
+  .about__body :global(p:first-child) {
+    color: var(--text);
+  }
+
+  @media (min-width: 56rem) {
+    .about__grid {
+      grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+      gap: var(--space-16);
+      align-items: start;
+    }
+    .about__grid :global(.sh) {
+      margin-bottom: 0;
+      position: sticky;
+      top: 7rem;
+    }
+  }
+</style>
