@@ -10,7 +10,7 @@ export const site = {
 } as const;
 
 export const contact = {
-  email: 'holasumaqstudios@gmail.com',
+  email: 'enzoholgadodev@gmail.com',
   whatsapp: 'https://wa.me/573223804216',
   linkedin: 'https://www.linkedin.com/in/enzo-gabriel-holgado',
   github: 'https://github.com/Zoen-DEV',
